@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-entreprise.yaml
+  - include:
+      file: db/changelog/002-create-departement.yaml
+  - include:
+      file: db/changelog/003-create-utilisateur.yaml
+  - include:
+      file: db/changelog/004-create-utilisateur-subtypes.yaml
+  - include:
+      file: db/changelog/005-create-categorie.yaml
+  - include:
+      file: db/changelog/006-create-anomalie.yaml
+  - include:
+      file: db/changelog/007-create-note-de-frais.yaml
+  - include:
+      file: db/changelog/008-create-depense.yaml
+  - include:
+      file: db/changelog/009-create-validation.yaml
+  - include:
+      file: db/changelog/010-create-notification.yaml

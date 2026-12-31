@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-create-notification
+      author: flossimple
+      changes:
+        - createTable:
+            tableName: notification
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_notification
+                    nullable: false
+              - column:
+                  name: message
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date_envoi
+                  type: TIMESTAMP(6)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lue
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: utilisateur_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: note_de_frais_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: notification
+            baseColumnNames: utilisateur_id
+            constraintName: fk_notification_utilisateur
+            referencedTableName: utilisateur
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: notification
+            baseColumnNames: note_de_frais_id
+            constraintName: fk_notification_note_de_frais
+            referencedTableName: note_de_frais
+            referencedColumnNames: id
+            onDelete: CASCADE

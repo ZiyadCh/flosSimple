@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-create-validation
+      author: flossimple
+      changes:
+        - createTable:
+            tableName: validation
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_validation
+                    nullable: false
+              - column:
+                  name: decision
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    checkConstraint: "decision IN ('APPROUVEE', 'REFUSEE')"
+              - column:
+                  name: commentaire
+                  type: VARCHAR(255)
+              - column:
+                  name: date
+                  type: TIMESTAMP(6)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: note_de_frais_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: utilisateur_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: validation
+            baseColumnNames: note_de_frais_id
+            constraintName: fk_validation_note_de_frais
+            referencedTableName: note_de_frais
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: validation
+            baseColumnNames: utilisateur_id
+            constraintName: fk_validation_utilisateur
+            referencedTableName: utilisateur
+            referencedColumnNames: id
+            onDelete: RESTRICT

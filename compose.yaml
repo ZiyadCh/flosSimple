@@ -28,7 +28,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/flossimple
       SPRING_DATASOURCE_USERNAME: flossimple
       SPRING_DATASOURCE_PASSWORD: flossimple
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
     ports:
       - "8080:8080"
 

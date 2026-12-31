@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-create-anomalie
+      author: flossimple
+      changes:
+        - createTable:
+            tableName: anomalie
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_anomalie
+                    nullable: false
+              - column:
+                  name: raison_suspicion
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false

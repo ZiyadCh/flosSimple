@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-utilisateur-subtypes
+      author: flossimple
+      changes:
+        - createTable:
+            tableName: employe
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_employe
+                    nullable: false
+              - column:
+                  name: statut
+                  type: VARCHAR(255)
+        - addForeignKeyConstraint:
+            baseTableName: employe
+            baseColumnNames: id
+            constraintName: fk_employe_utilisateur
+            referencedTableName: utilisateur
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createTable:
+            tableName: manager
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_manager
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: manager
+            baseColumnNames: id
+            constraintName: fk_manager_utilisateur
+            referencedTableName: utilisateur
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createTable:
+            tableName: administrateur_financier
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_administrateur_financier
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: administrateur_financier
+            baseColumnNames: id
+            constraintName: fk_administrateur_financier_utilisateur
+            referencedTableName: utilisateur
+            referencedColumnNames: id
+            onDelete: CASCADE
