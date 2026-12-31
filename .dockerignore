@@ -1,0 +1,11 @@
+.git
+.gitignore
+target
+.mvn/wrapper/maven-wrapper.jar
+*.md
+.idea
+.vscode
+*.iml
+.DS_Store
+compose.yaml
+Dockerfile
